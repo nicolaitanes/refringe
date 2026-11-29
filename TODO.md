@@ -11,7 +11,6 @@
     - [ ] draft schedule (links) to all proposers / one proposer on a calendar
     - [ ] mass email to proposers on a calendar
     - [ ] configure which admins get bcc (all, initially?)
-- [ ] schedule preview/admin tools
 
 ## Improvements
 
@@ -22,10 +21,6 @@
     - [ ] handle unsuccessful question (not answer) save
     - [ ] fully enforce required questions (choice, yesno)
 - [ ] event-specific questions / hide questions for specific events / override wording
-- [ ] links from calendar-detail
-    - [ ] public schedule
-    - [ ] "my" schedule (preview)
-    - [ ] new proposal
 - [ ] better breadcrumbs header
 - [ ] markdown instructions / cheat sheet link (pages, question[type="textarea"])
 - [ ] general Notes as a comment wall for logged in users?
@@ -57,6 +52,9 @@
 - [ ] venue visibility to other users?
 - [ ] proposal website link
 - [ ] notes on calendars?
+- [ ] schedule preview+admin tools
+     - [ ] (mass-)email previews
+     - [ ] list with contact info etc.
 - [ ] question editor
      - [ ] saving / disabled
      - [ ] are public responses shown anywhere? for user/proposal/venue

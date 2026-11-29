@@ -32,9 +32,9 @@ export class VenuesDB {
     }
     async add(q) {
         return await this.logged.add('venues', q, SQL`insert into venues (
-            userid, active, name, allcalendars, address, city, state, zip, latitude, longitude, phone, email, website
+            userid, active, name, owner, allcalendars, address, city, state, zip, latitude, longitude, phone, email, contactperson, referralphone, website
         ) values (
-            ${q.userid}, ${q.active || true}, ${q.name?.trim()}, ${!!q.allcalendars}, ${q.address?.trim()}, ${q.city?.trim()}, ${q.state?.trim()}, ${q.zip?.trim()}, ${q.latitude || null}, ${q.longitude || null}, ${q.phone?.trim()}, ${q.email?.trim()}, ${q.website?.trim()}
+            ${q.userid}, ${q.active || true}, ${q.name?.trim()}, ${q.owner?.trim()}, ${!!q.allcalendars}, ${q.address?.trim()}, ${q.city?.trim()}, ${q.state?.trim()}, ${q.zip?.trim()}, ${q.latitude || null}, ${q.longitude || null}, ${q.phone?.trim()}, ${q.email?.trim()}, ${q.contactperson?.trim()}, ${q.referralphone?.trim()}, ${q.website?.trim()}
         ) returning *`);
     }
     async update(id, q) {
@@ -42,6 +42,7 @@ export class VenuesDB {
             return await this.logged.update('venues', id, q, SQL`update venues set
                 active = ${!!q.active},
                 name = ${q.name.trim()},
+                owner = ${q.owner.trim()},
                 allcalendars = ${!!q.allcalendars},
                 address = ${q.address ? q.address.trim() : null},
                 city = ${q.city ? q.city.trim() : null},
@@ -51,6 +52,8 @@ export class VenuesDB {
                 longitude = ${q.longitude || null},
                 phone = ${q.phone ? q.phone.trim() : null},
                 email = ${q.email ? q.email.trim() : null},
+                contactperson = ${q.contactperson.trim()},
+                referralphone = ${q.referralphone.trim()},
                 website = ${q.website ? q.website.trim() : null},
                 updated = now()
             where id=${id}`
@@ -64,6 +67,7 @@ function parseVenue(body) {
         userid: body.userid ? `${body.userid}` : null,
         active: !!body.active,
         name: `${body.name || ''}`,
+        owner: `${body.owner || ''}`,
         allcalendars: !!body.allcalendars,
         address: body.address ? `${body.address}` : null,
         city: body.city ? `${body.city}` : null,
@@ -73,6 +77,8 @@ function parseVenue(body) {
         longitude: body.longitude ? parseFloat(body.longitude) : null,
         phone: body.phone ? `${body.phone}` : null,
         email: body.email ? `${body.email}` : null,
+        contactperson: `${body.contactperson || ''}`,
+        referralphone: `${body.referralphone || ''}`,
         website: body.website ? `${body.website}` : null
     };
 }
