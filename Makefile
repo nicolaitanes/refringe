@@ -16,3 +16,5 @@ apilogs:
 	docker compose logs refringe-api
 sqlcmd:
 	docker compose exec refringe-pg psql -U refringe
+sqldump:
+	@docker compose exec refringe-pg pg_dump refringe -U refringe

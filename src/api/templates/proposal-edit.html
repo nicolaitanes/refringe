@@ -28,12 +28,12 @@
 
         <div class="flex flex-column gap-1">
           <div>
-            <label><input name="allcalendars" id="allcalendars" type="checkbox" checked="{{ allcalendars }}"><i>All Events</i></label>
+            <label><input name="allcalendars" id="allcalendars" type="checkbox" {{#if proposal.allcalendars}}checked{{/if}}><i>All Events</i></label>
           </div>
           {{#each events}}
           <div class="flex flex-column">
             <label>
-              <input name="c_{{id}}" type="checkbox" checked="{{ active }}">{{name}}
+              <input name="c_{{id}}" type="checkbox" {{#if active}}checked{{/if}}>{{name}}
             </label>
             <div>{{ startdate }} - {{ enddate }}</div>
             <div>{{ notes }}</div>

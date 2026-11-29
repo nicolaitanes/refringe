@@ -104,6 +104,7 @@ router.get('/:id', async (req, res) => {
     // otherwise render with template
     const questions = nestQuestions(await questionsDB.listAnswers({ proposalid: req.params.id }));
     const events = await calendarsDB.listLinked('proposal', req.params.id, true);
+    for (const ev of events) ev.name = ev.publicname || ev.name;
     return renderTemplate(writeLocalJsonDates({ template: 'proposal-edit', proposal, questions, events }))(req, res);
 });
 
@@ -160,7 +161,7 @@ router.post('/:id', async (req, res) => {
 
         const events = await calendarsDB.listLinked('proposal', req.params.id, true);
         for (const ev of events) {
-            if (('c_' + ev.id) in req.body && req.body['c_'+ev.id] !== ev.active) {
+            if (('c_' + ev.id) in req.body !== ev.active) {
                 if (ev.active) await calendarsDB.unlink(ev.id, 'proposal', req.params.id);
                 else await calendarsDB.link(ev.id, 'proposal', req.params.id);
             }

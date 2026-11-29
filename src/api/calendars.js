@@ -65,10 +65,10 @@ export class CalendarsDB {
     // with mainly calendar details
     async listLinked(entity, id, andLinkable = false) {
         try {
-            const query = SQL`select c.name, c.startdate, c.enddate, l.* from calendars c`;
+            const query = SQL`select c.id, c.name, c.startdate, c.enddate, p.publicname, l.* from calendars c left join publiccalendars p on c.id = p.calendarid`;
             if (andLinkable) query.append(` left`);
             query.append(` join calendars_${entity}s l on c.id = l.calendarid and c.active and ${entity}id =`);
-            query.append(SQL` ${id} where c.active and (calendarid is not null or c.enddate > now()) order by startdate, name`);
+            query.append(SQL` ${id} where c.active and (l.calendarid is not null or c.enddate > now()) order by startdate, name`);
             const result = await pgdb.query(query);
             return result.rows;
         } catch (err) { console.error(err); }
@@ -107,13 +107,13 @@ export class CalendarsDB {
     }
     async listProposals(id) {
         try {
-            const result = await pgdb.query(SQL`select p.*, u.fullname from proposals p join users u on p.userid = u.id left join calendars_proposals c on c.proposalid = p.id where p.active and u.active and (calendarid is null or calendarid=${id} or allcalendars) order by title, fullname`);
+            const result = await pgdb.query(SQL`select p.*, u.fullname from proposals p join users u on p.userid = u.id left join calendars_proposals c on c.proposalid = p.id where p.active and u.active and (calendarid=${id} or (calendarid is null and (allcalendars or exists (select 1 from shows where calendarid=${id} and proposalid=p.id)))) order by title, fullname`);
             return result.rows;
         } catch (err) { console.error(err); }
     }
     async listVenues(id) {
         try {
-            const result = await pgdb.query(SQL`select v.* from venues v left join calendars_venues c on c.venueid = v.id where v.active and (calendarid is null or calendarid = ${id} or allcalendars) order by name`);
+            const result = await pgdb.query(SQL`select v.* from venues v left join calendars_venues c on c.venueid = v.id where v.active and (calendarid = ${id} or (calendarid is null and (allcalendars or exists (select 1 from shows where calendarid=${id} and venueid=v.id)))) order by name`);
             return result.rows;
         } catch (err) { console.error(err); }
     }
