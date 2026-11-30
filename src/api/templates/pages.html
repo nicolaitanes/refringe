@@ -59,6 +59,7 @@
         setup() {
             // injected JSON from the server
             const pages = ref(JSON.parse(`{{{ pages }}}`));
+            for (const page of pages.value) page.content = page.content.replace(/~=~=~/g, '</script>');
             const sortedPages = computed(() => pages.value.slice().sort((a, b) => a.urlpath.localeCompare(b.urlpath) || (!!b.active - !!a.active)));
             const selectedPage = ref({});
             const validChanges = computed(() =>

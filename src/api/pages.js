@@ -88,6 +88,7 @@ router.get('/', async (req, res) => {
     const pages = await pagesDB.list({
         active: 'active' in req.query ? req.query.active !== 'false' : undefined
     });
+    for (const page of pages) page.content = page.content.replace(/<\/script>/g, '~=~=~');
     if (req.headers.accept?.includes('application/json')) {
         return res.json({ pages });
     }
