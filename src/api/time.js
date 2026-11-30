@@ -14,6 +14,7 @@ export function readLocalJsonDates(obj) {
 }
 
 export function writeLocalJsonDates(obj) {
+    if (!obj) return obj;
     if (Array.isArray(obj)) return obj.map(writeLocalJsonDates);
     const result = { ...obj };
     for (const [k, v] of Object.entries(obj)) {

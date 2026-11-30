@@ -43,7 +43,7 @@ export class TagsDB {
             query.append(', ');
             query.append(part);
         }
-        query.append(` where id=${id} returning *`);
+        query.append(SQL` where id=${id} returning *`);
         try {
             return await this.logged.update('tags', id, q, query);
         } catch (err) { console.error(err); }
